@@ -1,0 +1,117 @@
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --regal: 13 59 102;
+    --cornsilk: 250 240 202;
+    --gold: 244 211 94;
+    --sandy: 238 150 75;
+    --tomato: 249 87 56;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans text-cornsilk antialiased;
+    background:
+      linear-gradient(160deg, rgba(var(--regal), 1) 0%, rgba(11, 50, 87, 1) 44%, rgba(9, 42, 74, 1) 100%),
+      radial-gradient(circle at 8% 14%, rgba(var(--cornsilk), 0.18), transparent 34%),
+      radial-gradient(circle at 88% 22%, rgba(var(--gold), 0.24), transparent 36%),
+      radial-gradient(circle at 78% 78%, rgba(var(--sandy), 0.2), transparent 38%),
+      radial-gradient(circle at 24% 84%, rgba(var(--tomato), 0.16), transparent 36%);
+    background-attachment: fixed;
+  }
+
+  * {
+    @apply border-cornsilk/20;
+  }
+
+  ::selection {
+    @apply bg-tomato/35 text-cornsilk;
+  }
+
+  section {
+    scroll-margin-top: 7rem;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply relative overflow-hidden rounded-[1.75rem] border border-cornsilk/20 bg-cornsilk/10 shadow-soft backdrop-blur-md;
+  }
+
+  .glass-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(140deg, rgba(var(--cornsilk), 0.18), transparent 34%),
+      linear-gradient(320deg, rgba(var(--gold), 0.12), transparent 46%),
+      linear-gradient(40deg, rgba(var(--sandy), 0.1), transparent 58%);
+    pointer-events: none;
+  }
+
+  .glow-border::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: 1.8rem;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      rgba(var(--gold), 0.55),
+      rgba(var(--cornsilk), 0.16),
+      rgba(var(--sandy), 0.42)
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-gold via-sandy to-tomato bg-clip-text text-transparent;
+  }
+
+  .grid-overlay {
+    background-image:
+      linear-gradient(rgba(var(--cornsilk), 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(var(--cornsilk), 0.1) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: radial-gradient(circle at center, black 35%, transparent 88%);
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-tomato/70 bg-tomato px-6 py-3 text-sm font-semibold text-cornsilk transition duration-300 hover:-translate-y-0.5 hover:bg-sandy hover:shadow-soft;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-gold/65 bg-gold/15 px-6 py-3 text-sm font-semibold text-cornsilk transition duration-300 hover:-translate-y-0.5 hover:border-sandy hover:bg-gold/25 hover:shadow-soft;
+  }
+
+  .input-field {
+    @apply w-full rounded-[1.4rem] border border-cornsilk/25 bg-cornsilk/10 px-4 py-4 text-base text-cornsilk outline-none transition duration-300 placeholder:text-cornsilk/60 focus:border-gold focus:bg-cornsilk/15 focus:shadow-soft;
+  }
+}
+
+body::-webkit-scrollbar {
+  width: 10px;
+}
+
+body::-webkit-scrollbar-track {
+  background: rgba(13, 59, 102, 0.9);
+}
+
+body::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(244, 211, 94, 0.75), rgba(238, 150, 75, 0.75));
+  border-radius: 999px;
+}
